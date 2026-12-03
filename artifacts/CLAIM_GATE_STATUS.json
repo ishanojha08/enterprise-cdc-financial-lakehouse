@@ -1,0 +1,17 @@
+{
+  "real_distributed_run_passed": false,
+  "clean_benchmark_environment": false,
+  "more_than_ten_million_events": false,
+  "source_financial_reconciliation_passed": false,
+  "all_source_to_iceberg_entity_aggregates_match": false,
+  "iceberg_additive_schema_evolution_observed": false,
+  "scd_type_2_history_verified": false,
+  "aws_s3_run_verified": false,
+  "fault_injection_and_recovery_verified": false,
+  "measured_distributed_event_rate": false,
+  "incremental_faster_than_full_refresh": false,
+  "both_target_bullets_fully_supported": false,
+  "distributed_events": 0,
+  "distributed_events_per_second": 0.0,
+  "incremental_faster_percent": 0.0
+}

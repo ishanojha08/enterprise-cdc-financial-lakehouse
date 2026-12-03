@@ -1,0 +1,51 @@
+name: Distributed CDC verification (manual, self-hosted)
+on:
+  workflow_dispatch:
+    inputs:
+      orders:
+        description: 'Source orders (5,000,000 gives >10M bootstrap CDC events)'
+        required: true
+        default: '1000'
+        type: string
+      batch_size:
+        description: 'Postgres rows per transaction'
+        required: true
+        default: '1000'
+        type: string
+
+permissions:
+  contents: read
+
+jobs:
+  distributed:
+    # User must supply a dedicated Docker host with enough disk/RAM.
+    runs-on: [self-hosted, linux, x64, cdc-capable]
+    timeout-minutes: 360
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Infrastructure availability
+        run: |
+          docker version
+          docker compose version
+          free -h
+          df -h .
+      - name: Run actual end-to-end CDC verification
+        run: |
+          python scripts/run_distributed_verification.py \
+            --orders "${{ inputs.orders }}" \
+            --batch-size "${{ inputs.batch_size }}" --customers 1000 --fault-test
+      - name: Upload benchmark evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: cdc-integration-evidence
+          path: |
+            artifacts/*json
+            artifacts/*jsonl
+          retention-days: 30
+      - name: Stop containers
+        if: always()
+        run: docker compose down || true

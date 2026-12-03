@@ -1,0 +1,21 @@
+{
+  "checked_at_utc": "2026-11-29T03:00:44.216886+00:00",
+  "level": "local-reference-and-static-only",
+  "python_test_count": 59,
+  "python_tests_passed": true,
+  "python_compilation_passed": true,
+  "repository_structure_passed": true,
+  "bash_syntax_passed": true,
+  "demo_passed": true,
+  "workflow_yaml_parsed": true,
+  "postgres_workload_sql_generated_not_executed": true,
+  "local_reference_report": "artifacts/sqlite_scale_5m_orders.json",
+  "local_sqlite_reference_unique_events": 11100000,
+  "local_sqlite_reference_incremental_faster_percent_one_run": 62.4,
+  "strict_distributed_claim_gate_passed": false,
+  "docker_available": false,
+  "actual_distributed_integration_executed": false,
+  "github_hosted_workflow_executed": false,
+  "aws_s3_integrated": false,
+  "important_note": "SQLite reference benchmark is NOT Kafka/Spark/Iceberg/AWS throughput."
+}

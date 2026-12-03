@@ -1,0 +1,30 @@
+{
+  "name": "postgres-commerce-cdc",
+  "config": {
+    "connector.class": "io.debezium.connector.postgresql.PostgresConnector",
+    "tasks.max": "1",
+    "database.hostname": "postgres",
+    "database.port": "5432",
+    "database.user": "demo",
+    "database.password": "demo_password_change_me",
+    "database.dbname": "commerce",
+    "topic.prefix": "commerce",
+    "plugin.name": "pgoutput",
+    "slot.name": "commerce_cdc_slot",
+    "publication.name": "commerce_cdc_publication",
+    "publication.autocreate.mode": "filtered",
+    "schema.include.list": "commerce",
+    "table.include.list": "commerce.customers,commerce.orders,commerce.payments,commerce.refunds",
+    "snapshot.mode": "initial",
+    "decimal.handling.mode": "string",
+    "tombstones.on.delete": "false",
+    "key.converter": "org.apache.kafka.connect.json.JsonConverter",
+    "key.converter.schemas.enable": "false",
+    "value.converter": "org.apache.kafka.connect.json.JsonConverter",
+    "value.converter.schemas.enable": "false",
+    "transforms": "unwrap",
+    "transforms.unwrap.type": "io.debezium.transforms.ExtractNewRecordState",
+    "transforms.unwrap.delete.tombstone.handling.mode": "rewrite",
+    "transforms.unwrap.add.fields": "op,table,lsn"
+  }
+}

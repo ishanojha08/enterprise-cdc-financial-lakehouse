@@ -1,0 +1,22 @@
+{
+  "benchmark": "SQLite reference only; NOT PostgreSQL/Debezium/Kafka/Spark/Iceberg",
+  "orders": 100000,
+  "bootstrap_events_processed": 200000,
+  "total_unique_events_processed": 222000,
+  "updates": 20000,
+  "refund_events": 2000,
+  "bootstrap_seconds": 0.304,
+  "bootstrap_event_rate_per_sec": 657476.08,
+  "mutation_seconds": 0.043,
+  "seed_gold_seconds": 0.021,
+  "incremental_gold_seconds": 0.02,
+  "full_refresh_gold_seconds": 0.036,
+  "incremental_faster_percent": 45.46,
+  "source_cash_cents": 2325125000,
+  "incremental_cash_cents": 2325125000,
+  "full_refresh_cash_cents": 2325125000,
+  "financial_reconciliation_passed": true,
+  "event_deduplication_passed": true,
+  "total_seconds": 0.44,
+  "database_size_bytes": 5992448
+}

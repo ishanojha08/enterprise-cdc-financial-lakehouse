@@ -1,0 +1,36 @@
+name: CI - reference correctness and source checks
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python-version: ['3.10', '3.12']
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+          cache: pip
+      - name: Install package and test tools
+        run: python -m pip install -e '.[dev]' pyyaml
+      - name: Verify Python syntax
+        run: python -m compileall -q src tests scripts spark_jobs airflow
+      - name: Unit and integration-reference tests
+        run: pytest
+      - name: Docker Compose YAML parse and structural checks
+        run: python scripts/check_repo.py
+      - name: Deterministic local demonstration
+        run: cdc-lab demo
+      - name: Validate a local reference benchmark
+        run: cdc-lab benchmark --events 1000
+  # Heavy Docker/Spark integration must be run on a 12+ GB machine.
+  # See docs/VALIDATION.md. Don't represent these lightweight checks as
+  # end-to-end Kafka/Debezium/Iceberg validation.
